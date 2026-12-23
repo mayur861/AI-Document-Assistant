@@ -1,4 +1,5 @@
-const API_URL = "http://127.0.0.1:8000";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 export async function askQuestion(question) {
     const response = await fetch(`${API_URL}/api/documents/ask`, {
@@ -32,6 +33,7 @@ export async function uploadDocument(file) {
 
     return await response.json();
 }
+
 export async function getDocuments() {
     const response = await fetch(`${API_URL}/api/documents/list`);
 
@@ -41,18 +43,16 @@ export async function getDocuments() {
 
     return await response.json();
 }
+
 export async function deleteDocument(filename) {
     const response = await fetch(
-        `${API_URL}/api/documents/delete/${encodeURIComponent(filename)}`, {
-            method: "DELETE",
-        }
+        `${API_URL}/api/documents/delete/${encodeURIComponent(filename)}`,
+        { method: "DELETE" }
     );
 
     if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(
-            errorData.detail || "Failed to delete document."
-        );
+        throw new Error(errorData.detail || "Failed to delete document.");
     }
 
     return await response.json();
