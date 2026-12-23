@@ -2,5 +2,8 @@
 fastapi
 uvicorn[standard]
 python-dotenv
-sentence-transformers
-cromadb
+google-genai
+chromadb
+pypdf
+python-docx
+python-multipart
